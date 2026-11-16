@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenFilm export dialog proposal</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+  <header class="proposal"><strong>OpenFilm</strong><span>Export dialog · design proposal</span></header>
+  <main class="dialog" aria-label="Proposed export dialog">
+    <aside class="sidebar" aria-label="Export destinations">
+      <h1>Export</h1>
+      <p class="group-label">Common</p>
+      <div class="destination selected" aria-current="page">Video file</div>
+      <div class="destination">Editing project</div>
+      <p class="group-label">More</p>
+      <div class="destination">Transparent video</div>
+      <div class="destination">GIF</div>
+      <div class="destination">Sound</div>
+      <div class="destination">Subtitles</div>
+      <div class="destination">Stills &amp; slides</div>
+      <div class="destination">Project files</div>
+      <p class="sidebar-note">Rendered on this computer.</p>
+    </aside>
+    <section class="content">
+      <header class="heading"><h2>Video file</h2><span>MP4, WebM, MOV or a sequence of frames.</span></header>
+      <form id="export-form">
+        <div class="settings">
+          <div class="recommended">
+            <div><div class="recommendation-title">MP4 · 1080p <span class="badge">Recommended</span></div><p>H.264, high quality, project frame rate.</p></div>
+            <button type="button" id="recommended">Use recommended</button>
+          </div>
+          <div class="two-columns">
+            <label>Preset<select id="preset"><option value="default">Default</option><option value="youtube">YouTube · 16:9</option><option value="shorts">YouTube Shorts · 9:16</option><option value="custom" disabled>Custom</option></select></label>
+            <label>Resolution<select id="resolution"><option value="720">720p</option><option value="1080" selected>1080p</option><option value="1440">1440p</option><option value="2160">4K</option></select></label>
+          </div>
+          <fieldset class="range"><legend>Range</legend><label><input type="radio" name="range" value="all" checked> Whole film</label><label><input type="radio" name="range" value="part"> Part of the film</label><span class="range-fields" hidden><label>From<input id="range-from" type="text" value="00:00" aria-label="Range start"></label><label>To<input id="range-to" type="text" value="00:10" aria-label="Range end"></label></span></fieldset>
+          <div class="two-columns toggles"><label><input type="checkbox" id="sound" checked> Include sound</label><label><input type="checkbox" id="captions" checked> Burn in subtitles</label></div>
+          <details id="advanced">
+            <summary><span>More settings</span><span id="encoding-summary">H.264 · 30 fps · High · Current frame</span></summary>
+            <div class="advanced-grid">
+              <label>Format<select id="codec"><option value="h264">MP4 · H.264</option><option value="hevc">MP4 · HEVC</option><optgroup label="Professional formats"><option value="prores422hq">MOV · ProRes 422 HQ</option><option value="prores4444">MOV · ProRes 4444</option><option value="hevc_alpha">MOV · HEVC + Alpha</option><option value="vp9">WebM · VP9</option><option value="png">PNG sequence</option></optgroup></select></label>
+              <label>Frame rate<select id="fps"><option value="source">Project · 30 fps</option><option value="24">24 fps</option><option value="30">30 fps</option><option value="60">60 fps</option></select></label>
+              <label>Quality<select id="quality"><option value="standard">Standard</option><option value="high" selected>High</option><option value="master">Master</option></select></label>
+              <label>Frame<select id="frame"><option value="current">Current frame</option><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option></select></label>
+              <label>Sound level<select id="loudness"><option value="mixed">As mixed</option><option value="-14">−14 LUFS</option><option value="-16">−16 LUFS</option><option value="-23">−23 LUFS</option></select></label>
+              <label>Subtitle file<select id="sidecar"><option value="none">None</option><option value="srt">SRT</option><option value="vtt">WebVTT</option></select></label>
+            </div>
+          </details>
+        </div>
+        <footer>
+          <div class="two-columns output-fields"><label>Save to<input type="text" value="Exports" aria-label="Output folder"></label><label>File name<input type="text" value="My film" aria-label="File name"></label></div>
+          <div class="export-row"><p id="output-summary" aria-live="polite">MP4 · H.264 · 1080p · 30 fps<br><span>Sound on · Subtitles burned in</span></p><button class="primary" type="submit">Export video</button></div>
+          <p id="preview-note" class="preview-note" role="status">Design preview only. No files are exported.</p>
+        </footer>
+      </form>
+    </section>
+  </main>
+  <script defer src="preview.js"></script>
+</body>
+</html>
